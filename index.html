@@ -14,7 +14,7 @@
 
  <h1>Haze Monitor (Selangor&KL)</h1>
 
- <selct id="city" onchange="chekAir()">
+ <select id="city" onchange="chekAir()">
   <option value="3.0733,101.5185">Shah Alam</option>
   <option value="3.0565,101.5851">Subang Jaya</option>
   <option value="3.1073,101.6067">Petaling Jaya</option>
@@ -54,16 +54,16 @@ async function checkAir(){
    if (aqi > 100) {
     color="#e07a1f"; //Orange(Unhealthy for sensitive groups)
     status = "Unhealthy for sensitive groups";
-    advice = "Waer a mask if youn have asthma.";
+    advice = "Waer a mask if you have asthma.";
    }
    if (aqi > 150){
     color = "#c0392b"; //Red(Unhealthy)
-    status = "Unheathy"
-    advice = "Stay indoors and waer a musk outside.";
+    status = "Unhealthy"
+    advice = "Stay indoors and waer a mask outside.";
    }
 
    //4.Update the screen
-   document.getElementById("box").style.backround = color;
+   document.getElementById("box").style.background = color;
    document.getElementById("status").textContent = status;
    document.getElementById("number").textContent = aqi;
    document.getElementById("advice").textContent = advice;
