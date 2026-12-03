@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haze Monitor</title>
+<style>
+ body { font-family: sans-serif;background:#f2f5f7;padding:20px;max-width:600px; margin: auto;}
+ select {font-size: 16px; padding: 6px;margin-bottom: 16px; }
+ .card{padding: 24px;border-radius: 12px; color: white; background: gray; }
+ .aqi{font-size: 64px; font-weight: bold; margin: 10px 0;}
+</style>
+</head>
+<body>
+
+ <h1>Haze Monitor (Selangor&KL)</h1>
+
+ <selct id="city" onchange="chekAir()">
+  <option value="3.0733,101.5185">Shah Alam</option>
+  <option value="3.0565,101.5851">Subang Jaya</option>
+  <option value="3.1073,101.6067">Petaling Jaya</option>
+  <option value="3.1390,101.6869">Kuala Lumpur</option>
+  <option value="3.0449,101.4455">Klang</option>
+  <option value="3.0950,101.5430">Subang Bestari</option>
+  <option value="3.1725,101.6515">Mont Kiara</option>
+ </select>
+
+ <div class="card" id="box">
+  <div id="status">Loading...</div>
+  <div class="aqi" id="number">--</div>
+  <div id="advice">Please wait</div>
+ </div>
+
+<script>
+async function checkAir(){
+  // 1. Get latitude and longitude of the selected city
+  const coords = document.getElementById("city").value.split(","); 
+  const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${coords[0]}&longitude=${coords[1]}&current=us_aqi`
+
+  // 2. Fetch the latest air quality data from the API
+  const res =await fetch(url);
+  const data = await res.json();
+  const aqi = Math.round(data.current.us_aqi);
+
+  // 3. Set color and message based on the AQI value
+  let color = "#2e8b57";//Green(Good)
+  let status = "Good";
+  let advice = "Outdoor activities are fine.";
+
+  if(aqi>50){
+    color = "#d9a400"; //Yellow(Moderate)
+    status = "Unhealthy";
+    advice = "Saty indoors and waer a mask outside.";
+   }
+   if (aqi > 100) {
+    color="#e07a1f"; //Orange(Unhealthy for sensitive groups)
+    status = "Unhealthy for sensitive groups";
+    advice = "Waer a mask if youn have asthma.";
+   }
+   if (aqi > 150){
+    color = "#c0392b"; //Red(Unhealthy)
+    status = "Unheathy"
+    advice = "Stay indoors and waer a musk outside.";
+   }
+
+   //4.Update the screen
+   document.getElementById("box").style.backround = colo;
+   document.getElementById("status").textContent = status;
+   document.getElementById("number").textContent = aqi;
+   document.getElementById("advice").textContent = advice;
+  }
+
+  //Run once when the page loads
+  checkAir();
+  </script>
+  </body>
+  </html>
+
